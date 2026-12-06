@@ -1,7 +1,7 @@
 #include "BoardGame_Framework.h"
 #include "XO_Game.h"
 #include "NumericalTicTacToe.h"
-#include "Infinity_Game.h"
+#include "InfinityTicTacToe.h"
 #include <iostream>
 #include <memory>
 
