@@ -39,8 +39,34 @@ bool MemoryBoard::is_draw(const bgf::Player<char>& player) const {
     return n_moves == 9 && !is_win(player);
 }
 
+std::vector<bgf::Move<char>> MemoryBoard::get_valid_moves(char symbol) const {
+    std::vector<bgf::Move<char>> moves;
+    for (int i = 0; i < rows; ++i) {
+        for (int j = 0; j < columns; ++j) {
+            if (board[i][j] == BLANK) {
+                moves.emplace_back(i, j, symbol);
+            }
+        }
+    }
+    return moves;
+}
+
 std::vector<std::vector<char>> MemoryBoard::get_display_matrix() const {
-    return std::vector<std::vector<char>>(3, std::vector<char>(3, BLANK));
+    bgf::Player<char> px("X" , 'X' , bgf::PlayerType::HUMAN);
+    bgf::Player<char> po("O" , 'O' , bgf::PlayerType::HUMAN);
+    if (is_win(px) || is_win(po) || n_moves==9){
+        return board;
+    }
+
+
+    
+    std::vector<std::vector<char>> hidden = board;  
+    for (auto& row : hidden) {
+        for (char& cell : row) {
+            if (cell != BLANK) cell = '?';
+        }
+    }
+    return hidden;
 }
 
 MemoryConsoleUI::MemoryConsoleUI()
