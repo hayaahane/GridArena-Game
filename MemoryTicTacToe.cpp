@@ -59,7 +59,6 @@ std::vector<std::vector<char>> MemoryBoard::get_display_matrix() const {
     }
 
 
-    
     std::vector<std::vector<char>> hidden = board;  
     for (auto& row : hidden) {
         for (char& cell : row) {
