@@ -8,6 +8,8 @@
 #include "DiamondTicTacToe.h"
 #include "Tic-Tac-Toe(5x5).h"
 #include "Word Tic-tac-toe.h"
+#include "Tic-Tac-Toe(4x4).h"
+#include "PyramidTic-Tac-Toe.h"
 
 
 void play_numerical() {
@@ -103,9 +105,24 @@ void play_word() {
 }
 
 
+void play_four_by_four() {
+    auto ui = std::make_shared<FourxFourUI>();
+    auto board = std::make_shared<FourxFourBoard>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
 
-int main() {std::cout << "MAIN STARTED\n";
-    std::cout << "BEFORE MENU\n";
+void play_pyramid() {
+    auto ui = std::make_shared<PyramidUI>();
+    auto board = std::make_shared<PyramidBoard>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
+
+
+int main() {
     while (true) {
         std::cout << "\n==============================\n"
                   << "  GridArena Board Games Menu\n"
@@ -119,6 +136,8 @@ int main() {std::cout << "MAIN STARTED\n";
                   << "7. Diamond Tic-Tac-Toe\n"
                   << "8. Tic-Tac-Toe(5x5)\n"
                   << "9. Word Tic-tac-toe\n"
+                  << "10. Tic-Tac-Toe(4x4)\n"
+                  << "11. Pyramid Tic-Tac-Toe\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -158,6 +177,12 @@ int main() {std::cout << "MAIN STARTED\n";
             break;
         case 9:
             play_word();
+            break;
+        case 10:
+            play_four_by_four();
+            break;
+        case 11:
+            play_pyramid();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
