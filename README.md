@@ -1,70 +1,154 @@
-# GridArena – Board Games Collection
 
-## About the Project
-GridArena is a C++ board games application that provides a graphical interface for playing multiple board games. The project is built using Object-Oriented Programming (OOP) concepts and the provided Board Game Framework.
+# GridArena-Game
 
-Players can select a game, choose their player types, and play through a Windows graphical interface.
+GridArena: A modular C++ collection of Tic-Tac-Toe variants built with OOP principles, templates, and smart AI players (CS213 - FCAI CU).
 
-## Features
-- Graphical User Interface (GUI) built using the Windows API.
-- Multiple board games available in one application.
-- Support for Human, Random Computer, and Smart AI players.
-- Option to choose the player type for each player.
-- Automatic AI moves during gameplay.
-- Game status messages to show whose turn it is and announce the result.
-- Interactive board cells for selecting and submitting moves.
+# 🎮 GridArena — Board Games Collection
 
-## Available Games
-The application includes the following games:
+\<p align="center">   \*\*One Framework. Multiple Games. Endless Challenges.\*\* \</p>
 
-1. Numerical Tic-Tac-Toe
-2. Infinity Tic-Tac-Toe
-3. Memory Tic-Tac-Toe
-4. SUS
-5. Four in a Row
-6. Misère Tic-Tac-Toe
-7. Diamond Tic-Tac-Toe
-8. 5×5 Tic-Tac-Toe
-9. Word Tic-Tac-Toe
-10. Pyramid Tic-Tac-Toe
-11. 4×4 Tic-Tac-Toe
+A C++ board games collection built using Object-Oriented Programming and a reusable Board Game Framework. GridArena brings together 11 different board games in one application through a unified graphical interface, multiple player modes, and a modular architecture.
 
-## Player Types
-- **Human:** The player makes moves manually using the GUI.
-- **Random Computer:** The computer selects a random valid move.
-- **Smart AI:** The computer uses the game's AI strategy to choose a move.
+## Project Overview
 
-Each player can have a different player type.
+GridArena demonstrates how a shared framework can support different board games while keeping each game's rules and behavior independent.
 
-## Technologies Used
-- C++
-- Object-Oriented Programming (OOP)
-- Windows API (Win32)
-- Board Game Framework
-- Visual Studio Code
-- MinGW / GCC (for compilation, if configured)
+The project focuses on:
 
-## Project Structure
-- `GridArenaGUI.cpp` – Contains the graphical interface, window handling, board drawing, and user interaction.
-- `BoardGame_Framework.h` – Provides the common framework classes and game interfaces.
-- Game header (`.h`) and source (`.cpp`) files – Contain the implementation of each individual game.
+- Object-Oriented Programming principles.
+- Reusable and extensible architecture.
+- Separation of game logic, player behavior, and user interaction.
+- Human, Random, and Smart AI player modes where supported.
+- A unified graphical interface to access all available games.
 
-## How to Run
-1. Clone or download the repository.
-2. Open the project folder in Visual Studio Code.
-3. Make sure a C++ compiler is installed and configured.
-4. Compile the GUI source file together with the required game implementation files.
-5. Run the generated executable.
+##  Games Collection
 
-**Note:** The project uses the Windows API, so it is intended to run on Windows.
+The application includes **11 games**, divided into eight individual games and three group games.
 
-## How to Play
-1. Launch GridArena.
-2. Select a game from the main menu.
-3. Choose the player type for each player.
-4. Start the game.
-5. Make moves by interacting with the board.
-6. Follow the status message to know the current turn and the game result.
+###  Individual Games
 
-## Project Goal
-The goal of this project is to apply OOP concepts, reuse a common board game framework, and integrate different game implementations into one interactive graphical application.
+| # | Game                | Description                                                              |
+| - | ------------------- | ------------------------------------------------------------------------ |
+| 1 | SUS                 | A strategy game based on forming the sequence SUS.                       |
+| 2 | Four-in-a-Row       | Players compete to connect four symbols in a row.                        |
+| 3 | 5×5 Tic-Tac-Toe     | A larger Tic-Tac-Toe board with a sequence-counting winning condition.   |
+| 4 | Word Tic-Tac-Toe    | Players place letters to form valid dictionary words.                    |
+| 5 | Misère Tic-Tac-Toe  | A variation with a different winning condition from classic Tic-Tac-Toe. |
+| 6 | Diamond Tic-Tac-Toe | A Tic-Tac-Toe variation played on a diamond-shaped board.                |
+| 7 | 4×4 Tic-Tac-Toe     | A variation played on a 4×4 board.                                       |
+| 8 | Pyramid Tic-Tac-Toe | A variation played on a pyramid-shaped board.                            |
+
+###  Group Games
+
+| #  | Game                  | Description                                                 |
+| -- | --------------------- | ----------------------------------------------------------- |
+| 9  | Numerical Tic-Tac-Toe | Players use numbers instead of traditional X and O symbols. |
+| 10 | Infinity Tic-Tac-Toe  | An evolving 3×3 game where the oldest moves disappear.      |
+| 11 | Memory Tic-Tac-Toe    | A memory-based variation of Tic-Tac-Toe.                    |
+
+##  Player Modes
+
+| Player Type     | Description                                           |
+| --------------- | ----------------------------------------------------- |
+| Human Player    | Makes moves manually through the graphical interface. |
+| Random Computer | Selects from available valid moves.                   |
+| Smart AI        | Uses game-specific decision-making to select moves.   |
+
+Each player can have an independently selected player type where supported.
+
+##  Graphical User Interface (GUI)
+
+The project includes a Windows graphical interface built using the Win32 API.
+
+### GUI Features
+
+| Feature           | Description                                                  |
+| ----------------- | ------------------------------------------------------------ |
+| Main Menu         | Displays the available games and allows users to select one. |
+| Game Selection    | Opens the selected game.                                     |
+| Player Selection  | Allows choosing the player type for each player.             |
+| Interactive Board | Allows players to make moves using mouse clicks.             |
+| AI Gameplay       | Executes computer moves automatically.                       |
+| Game Status       | Displays the current turn and game progress.                 |
+| Result Display    | Announces the winner or a draw.                              |
+
+
+##  Project Structure
+GridArena-Game/
+│
+├── BoardGame_Framework.h
+├── GridArenaGUI.cpp
+│
+├── SUS.cpp
+├── SUS.h
+├── FourInARow.cpp
+├── FourInARow.h
+│
+├── 5x5TicTacToe.cpp
+├── 5x5Tic-Tac-Toe.h
+├── WordTicTacToe.cpp
+├── WordTicTacToe.h
+├── dic.txt
+│
+├── MisereTicTacToe.cpp
+├── MisereTicTacToe.h
+├── DiamondTicTacToe.cpp
+├── DiamondTicTacToe.h
+│
+├── NumericalTicTacToe.cpp
+├── NumericalTicTacToe.h
+├── InfinityTicTacToe.cpp
+├── InfinityTicTacToe.h
+├── MemoryTicTacToe.cpp
+├── MemoryTicTacToe.h
+│
+├── FourByFourTicTacToe.cpp
+├── FourByFourTicTacToe.h
+├── PyramidTicTacToe.cpp
+├── PyramidTicTacToe.h
+│
+├── screenshots/
+│   ├── main-menu.png
+│   ├── player-selection.png
+│   └── gameplay.png
+│
+└── README.md
+
+##  Technologies Used
+
+| Technology              | Purpose             |
+| ----------------------- | ------------------- |
+| Programming Language    | C++                 |
+| C++ Standard            | C++17               |
+| Compiler                | GCC (MSYS2 UCRT64)  |
+| Development Environment | Visual Studio Code  |
+| GUI                     | Windows API (Win32) |
+| Version Control         | Git & GitHub        |
+
+##  Object-Oriented Programming
+
+The project demonstrates the four fundamental OOP principles:
+
+| Principle     | Application                                                                         |
+| ------------- | ----------------------------------------------------------------------------------- |
+| Encapsulation | Organizing data and related operations within classes.                              |
+| Inheritance   | Extending shared framework classes to implement specific games.                     |
+| Polymorphism  | Using common base-class interfaces for different game implementations.              |
+| Abstraction   | Defining shared interfaces while leaving game-specific behavior to derived classes. |
+
+##  Project Goals
+
+- Build a reusable framework for multiple board games.
+- Apply OOP concepts in a practical C++ project.
+- Keep game rules modular and independent.
+- Support different player types and AI strategies.
+- Integrate all games into one graphical application.
+- Provide an interactive and user-friendly GUI.
+
+---
+
+\<p align="center">
+&#x20; \*\*GRIDARENA\*\*
+&#x20; \<br>
+&#x20; \*One Framework. Multiple Games. Endless Challenges.\*
+\</p>
