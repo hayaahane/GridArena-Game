@@ -62,47 +62,20 @@ The application includes **11 games**, divided into eight individual games (with
 
 ## How to Build & Run
 
-> **Important:** Make sure `dic.txt` is in the same directory as the compiled executable so **Word Tic-Tac-Toe** can load its dictionary. Never compile `main.cpp` and `GridArenaGUIx.cpp` together in the same build.
+> Make sure `dic.txt` is in the project folder, and do not compile `main.cpp` and `GridArenaGUIx.cpp` together.
 
-### Option 1: Run the Windows GUI (`GridArenaGUIx.cpp`) — Recommended
-
-#### Using GCC / MinGW-w64 (MSYS2 / PowerShell)
-Run the following commands from the project root directory:
-
+### Windows GUI (`GridArenaGUIx.cpp`)
 ```powershell
-g++ -std=c++17 GridArenaGUIx.cpp NumericalTicTacToe.cpp InfinityTicTacToe.cpp MemoryTicTacToe.cpp SUS.cpp FourInARow.cpp MisereTicTacToe.cpp DiamondTicTacToe.cpp "Tic-Tac-Toe(5x5).cpp" "Word Tic-tac-toe.cpp" PyramidTic-Tac-Toe.cpp "Tic-Tac-Toe(4x4).cpp" -o GridArenaGUIx.exe -mwindows -lgdi32
-.\GridArenaGUIx.exe
+g++ GridArenaGUIx.cpp NumericalTicTacToe.cpp InfinityTicTacToe.cpp MemoryTicTacToe.cpp SUS.cpp FourInARow.cpp MisereTicTacToe.cpp DiamondTicTacToe.cpp "Tic-Tac-Toe(5x5).cpp" "Word Tic-tac-toe.cpp" PyramidTic-Tac-Toe.cpp "Tic-Tac-Toe(4x4).cpp" -o GridArenaGUIx -mwindows -lgdi32
+.\GridArenaGUIx
 ```
+* **Controls:** Click cells to play. For **Word** press `A–Z`, for **Numerical** press `1–9`, and for **4×4** click your piece then an adjacent empty cell.
 
-#### Using Visual Studio (Windows Desktop Application)
-1. Create a **Windows Desktop Application** (or Empty C++ Project with Subsystem set to **Windows `/SUBSYSTEM:WINDOWS`**).
-2. Add `BoardGame_Framework.h`, `GridArenaGUIx.cpp`, and all 11 game `.h` / `.cpp` files (**exclude `main.cpp`**).
-3. Place `dic.txt` in the project working directory.
-4. Build and run (`Ctrl + F5`).
-
-#### GUI Controls
-- **Navigation:** Click any game card from the main menu, choose an opponent mode (`Human vs Human`, `Human vs Random AI`, or `Human vs Smart AI`), and use the bottom bar to switch modes, restart (`NEW GAME`), or return (`BACK`).
-- **Standard Placement Games:** Click any empty cell to place your mark.
-- **Word Tic-Tac-Toe:** Press a letter key (`A–Z`) on your keyboard, then click an empty cell.
-- **Numerical Tic-Tac-Toe:** Press a number key (`1–9`) on your keyboard, then click an empty cell.
-- **4×4 Tic-Tac-Toe:** Click one of your pieces first, then click an adjacent empty cell to slide it.
-
----
-
-### Option 2: Run the Console Version (`main.cpp`)
-
-#### Using GCC / MinGW-w64 (MSYS2 / PowerShell)
+### Console Version (`main.cpp`)
 ```powershell
-g++ -std=c++17 main.cpp NumericalTicTacToe.cpp InfinityTicTacToe.cpp MemoryTicTacToe.cpp SUS.cpp FourInARow.cpp MisereTicTacToe.cpp DiamondTicTacToe.cpp "Tic-Tac-Toe(5x5).cpp" "Word Tic-tac-toe.cpp" PyramidTic-Tac-Toe.cpp "Tic-Tac-Toe(4x4).cpp" -o GridArenaConsole.exe
-.\GridArenaConsole.exe
+g++ main.cpp NumericalTicTacToe.cpp InfinityTicTacToe.cpp MemoryTicTacToe.cpp SUS.cpp FourInARow.cpp MisereTicTacToe.cpp DiamondTicTacToe.cpp "Tic-Tac-Toe(5x5).cpp" "Word Tic-tac-toe.cpp" PyramidTic-Tac-Toe.cpp "Tic-Tac-Toe(4x4).cpp" -o GridArenaConsole
+.\GridArenaConsole
 ```
-
-#### Using Visual Studio (Console App)
-1. Create a **Console App** project.
-2. Add `BoardGame_Framework.h`, `main.cpp`, and all 11 game `.h` / `.cpp` files (**exclude `GridArenaGUIx.cpp`**).
-3. Place `dic.txt` in the project working directory, then build and run.
-
----
 
 ## Project Structure
 
@@ -163,11 +136,18 @@ GridArena-Game/
 
 | Principle | Application in GridArena |
 | --- | --- |
-| **Abstraction** | Shared base interfaces (`Board<T>`, `Player<T>`, `UI<T>`) define clear contracts independent of game rules. |
-| **Polymorphism** | `GameEngine<T>` operates on any game board, UI, and player type through base-class smart pointers. |
-| **Inheritance** | Every game extends the framework classes without modifying `BoardGame_Framework.h`. |
-| **Encapsulation** | Grid states, move histories
-&#x20; \*\*GRIDARENA\*\*
-&#x20; \<br>
-&#x20; \*One Framework. Multiple Games. Endless Challenges.\*
-\</p>
+| **Abstraction** | Shared base interfaces (`Board<T>`, `Player<T>`, `UI<T>`) separate game rules from execution. |
+| **Polymorphism** | `GameEngine<T>` runs any board, UI, and player type through base-class smart pointers. |
+| **Inheritance** | All 11 games extend the framework without modifying `BoardGame_Framework.h`. |
+| **Encapsulation** | Grid states, move histories, and AI heuristics stay private/protected inside their classes. |
+
+---
+
+## Team Members (Section S11)
+
+| Name | ID | Email |
+| --- | --- | --- |
+| Haneen Osama Reda | 20250206 | 20250206@stud.fci-cu.edu.eg |
+| Sara Hamada Mohamed | 20250270 | 20250270@stud.fci-cu.edu.eg |
+| Nermeen Hesham Ezz El Din | 20250706 | 20250706@stud.fci-cu.edu.eg |
+| Haya Hany Fathy | 20250725 | 20250725@stud.fci-cu.edu.eg |
