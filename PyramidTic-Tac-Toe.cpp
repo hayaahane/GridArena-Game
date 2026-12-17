@@ -3,6 +3,7 @@
 #include <iostream>
 #include <limits>
 
+// PyramidBoard Implementation
 PyramidBoard::PyramidBoard()
     : bgf::Board<char>(3, 5, '#') {
     for (int r = 0; r < 3; ++r) {
@@ -42,6 +43,7 @@ bool PyramidBoard::undo_move(const bgf::Move<char>& move) {
     return true;
 }
 
+// win & draw conditions
 bool PyramidBoard::is_win(const bgf::Player<char>& player) const {
     char s = player.get_symbol();
 
@@ -58,6 +60,7 @@ bool PyramidBoard::is_win(const bgf::Player<char>& player) const {
            line(2, 2, 2, 3, 2, 4);
 }
 
+// Draw when all 9 pyramid cells are filled with no winner
 bool PyramidBoard::is_draw(const bgf::Player<char>& player) const {
     return n_moves >= 9 && !is_win(player);
 }
@@ -80,6 +83,7 @@ std::vector<bgf::Move<char>> PyramidBoard::get_valid_moves(char symbol) const {
     return moves;
 }
 
+// Smart AI
 PyramidMinimaxPlayer::PyramidMinimaxPlayer(std::string name, char symbol)
     : bgf::Player<char>(std::move(name), symbol, bgf::PlayerType::AI) {
 }
@@ -88,6 +92,7 @@ char PyramidMinimaxPlayer::opponent_symbol() const {
     return (symbol == 'X') ? 'O' : 'X';
 }
 
+// Full-depth Minimax with Alpha-Beta pruning
 int PyramidMinimaxPlayer::minimax(bgf::Board<char>& sim_board, int depth, int alpha, int beta, bool is_maximizing) const {
     bgf::Player<char> self("ai", symbol, bgf::PlayerType::AI);
     bgf::Player<char> opp("opp", opponent_symbol(), bgf::PlayerType::HUMAN);
@@ -138,6 +143,7 @@ int PyramidMinimaxPlayer::minimax(bgf::Board<char>& sim_board, int depth, int al
     }
 }
 
+// Clone the board and pick the move with the highest Minimax score
 std::optional<bgf::Move<char>> PyramidMinimaxPlayer::choose_move() {
     const bgf::Board<char>* b = get_board_ptr();
     if (!b) {
@@ -170,6 +176,7 @@ std::optional<bgf::Move<char>> PyramidMinimaxPlayer::choose_move() {
     return best_move;
 }
 
+// PyramidUI
 PyramidUI::PyramidUI()
     : bgf::ConsoleUI<char>(3) {
 }

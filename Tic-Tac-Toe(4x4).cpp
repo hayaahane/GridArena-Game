@@ -4,6 +4,7 @@
 #include <iostream>
 #include <limits>
 
+// FourxFourBoard Implementation
 FourxFourBoard::FourxFourBoard()
     : bgf::Board<char>(4, 4, ' ') {
     board[0][0] = 'O';
@@ -71,6 +72,7 @@ bool FourxFourBoard::undo_move(const bgf::Move<char>& move) {
     return true;
 }
 
+// win & draw conditions
 bool FourxFourBoard::is_win(const bgf::Player<char>& player) const {
     char s = player.get_symbol();
 
@@ -109,6 +111,7 @@ bool FourxFourBoard::is_win(const bgf::Player<char>& player) const {
     return false;
 }
 
+// Draw after 100 moves or if the opponent has no legal moves
 bool FourxFourBoard::is_draw(const bgf::Player<char>& player) const {
     if (is_win(player)) {
         return false;
@@ -143,6 +146,7 @@ std::vector<bgf::Move<char>> FourxFourBoard::get_valid_moves(char symbol) const 
     return moves;
 }
 
+// Smart AI
 FourxFourAIPlayer::FourxFourAIPlayer(std::string name, char symbol)
     : bgf::Player<char>(std::move(name), symbol, bgf::PlayerType::AI) {
 }
@@ -197,6 +201,7 @@ int FourxFourAIPlayer::evaluate(const bgf::Board<char>& sim_board) const {
     return score;
 }
 
+// Depth-limited Minimax with Alpha-Beta pruning
 int FourxFourAIPlayer::minimax(bgf::Board<char>& sim_board, int depth, int alpha, int beta, bool is_maximizing) const {
     bgf::Player<char> self("ai", symbol, bgf::PlayerType::AI);
     bgf::Player<char> opp("opp", opponent_symbol(), bgf::PlayerType::HUMAN);
@@ -250,6 +255,7 @@ int FourxFourAIPlayer::minimax(bgf::Board<char>& sim_board, int depth, int alpha
     }
 }
 
+// Clone the board and pick the slide with the highest Minimax score
 std::optional<bgf::Move<char>> FourxFourAIPlayer::choose_move() {
     const bgf::Board<char>* b = get_board_ptr();
     if (!b) {
@@ -282,6 +288,8 @@ std::optional<bgf::Move<char>> FourxFourAIPlayer::choose_move() {
     return best_move;
 }
 
+
+// FourxFourUI
 FourxFourUI::FourxFourUI()
     : bgf::ConsoleUI<char>(3) {
 }

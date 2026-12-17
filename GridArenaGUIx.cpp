@@ -183,8 +183,8 @@ void createCharGame() {
         return;
     }
 
-    char first = selectedGame == 8 ? '1' : 'X';
-    char second = selectedGame == 8 ? '2' : 'O';
+    char first = (selectedGame == 3) ? 'S' : (selectedGame == 8 ? '1' : 'X');
+    char second = (selectedGame == 3) ? 'U' : (selectedGame == 8 ? '2' : 'O');
 
     array<shared_ptr<bgf::Player<char>>, 2> players;
 
@@ -308,7 +308,7 @@ RECT modeButton(int i) {
 
 RECT bottomButton(const RECT& client, int i) {
 
-    int width = min(185, (client.right - 120) / 5 - 12);
+    int width = min<int>(185, (client.right - 120) / 5 - 12);
     int gap = 15;
 
     int total = 5 * width + 4 * gap;
@@ -1195,7 +1195,7 @@ int WINAPI WinMain(
     HINSTANCE,
     LPSTR,
     int showCommand
-) {MessageBoxA(NULL, "WinMain started", "Test", MB_OK);
+) {
 
     WNDCLASSA wc{};
 
