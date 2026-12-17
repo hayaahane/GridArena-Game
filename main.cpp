@@ -104,7 +104,8 @@ void play_word() {
 
 
 
-int main() {
+int main() {std::cout << "MAIN STARTED\n";
+    std::cout << "BEFORE MENU\n";
     while (true) {
         std::cout << "\n==============================\n"
                   << "  GridArena Board Games Menu\n"
