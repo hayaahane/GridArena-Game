@@ -1,4 +1,4 @@
-#include "WordTicTacToe.h"
+#include "Word Tic-tac-toe.h"
 #include <algorithm>
 #include <cctype>
 #include <cstdlib>
