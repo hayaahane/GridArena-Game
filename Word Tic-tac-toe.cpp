@@ -18,7 +18,7 @@ WordBoard::WordBoard(const std::string& dictionary_path) : bgf::Board<char>(3, 3
         if (word.size() == 3) words.insert(word);
     }
 }
- 
+ // Places a letter in the selected cell if the move is valid
 bool WordBoard::update_board(const bgf::Move<char>& move) {
     int x = move.get_x(), y = move.get_y();
     char letter = move.get_symbol();
@@ -36,7 +36,7 @@ bool WordBoard::undo_move(const bgf::Move<char>& move) {
     return true;
 }
  
-
+// Checks all rows, columns, and diagonals
 bool WordBoard::has_word() const {
     auto check = [this](char a, char b, char c) {
         return words.count(std::string{ a, b, c }) > 0;
@@ -49,6 +49,8 @@ bool WordBoard::has_word() const {
            check(board[2][0], board[1][1], board[0][2]);
 }
  
+
+// A player wins when a valid dictionary word is formed.
 
 bool WordBoard::is_win(const bgf::Player<char>&) const { return has_word(); }
  
@@ -69,8 +71,7 @@ std::vector<bgf::Move<char>> WordBoard::get_valid_moves(char) const {
     return moves;
 }
  
-
-
+// AI Player Implementation
 WordAIPlayer::WordAIPlayer(std::string name, char symbol)
     : bgf::Player<char>(std::move(name), symbol, bgf::PlayerType::AI) {}
 
@@ -112,6 +113,7 @@ std::optional<bgf::Move<char>> WordAIPlayer::choose_move() {
     return best;
 }
 
+// Console UI Implementation
 
 WordConsoleUI::WordConsoleUI() : bgf::ConsoleUI<char>(3) {}
 
