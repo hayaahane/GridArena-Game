@@ -27,20 +27,19 @@ private:
     std::set<std::string> words;
 };
  
-
 class WordAIPlayer : public bgf::Player<char> {
 public:
     WordAIPlayer(std::string name, char symbol);
     std::optional<bgf::Move<char>> choose_move() override;
- 
+
 private:
+    int search(WordBoard& sim, int depth, int alpha, int beta) const;
     std::mt19937 rng{ std::random_device{}() };
 };
- 
+
 class WordConsoleUI : public bgf::ConsoleUI<char> {
 public:
     WordConsoleUI();
     std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override;
     std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& player) override;
 };
- 
