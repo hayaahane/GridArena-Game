@@ -1,4 +1,3 @@
-
 #include "Tic-Tac-Toe(5x5).h"
 #include <cstdlib>
 #include <iostream>
@@ -17,7 +16,7 @@ bool FiveBoard::update_board(const bgf::Move<char>& move) {
     ++n_moves;
     return true;
 }
-
+// Every window of 3 cells counts, so 4 in a row = 2 and 5 in a row = 3
 int FiveBoard::count_three_in_a_row(char symbol) const {
     int count = 0;
 
@@ -54,7 +53,7 @@ int FiveBoard::count_three_in_a_row(char symbol) const {
     return count;
 }
 
-
+// win & lose conditions
 bool FiveBoard::is_win(const bgf::Player<char>& player) const {
 const char s = player.get_symbol();
 return n_moves >= MAX_MOVES && count_three_in_a_row(s) > count_three_in_a_row(opponent_of(s));
@@ -116,7 +115,7 @@ int FiveBoard::evaluate(char me) const {
     return score;
 }
 
-
+// AI Player Implementation
 
 FiveAIPlayer::FiveAIPlayer(std::string name, char symbol)
     : bgf::Player<char>(std::move(name), symbol, bgf::PlayerType::AI) {}
@@ -156,7 +155,7 @@ std::optional<bgf::Move<char>> FiveAIPlayer::choose_move() {
     return best;
 }
 
-
+// Console UI Implementation
 
 FiveConsoleUI::FiveConsoleUI() : bgf::ConsoleUI<char>(3) {}
 
