@@ -10,7 +10,7 @@ A C++ board games collection built using Object-Oriented Programming and a reusa
 
 ---
 
-## ✨ Project Overview
+##  Project Overview
 
 GridArena demonstrates how a shared framework can support different board games while keeping each game's rules and behavior independent.
 
@@ -21,7 +21,7 @@ The project focuses on:
 - Human, Random, and Smart AI player modes where supported.
 - A unified menu to access all available games.
 
-## 🕹️ Games Collection
+##  Games Collection
 
 The application includes **11 games**, divided into eight individual games and three group games.
 
@@ -54,7 +54,7 @@ Depending on the game implementation, players can choose from:
 - **Random Computer:** Selects from available valid moves.
 - **Smart AI:** Uses game-specific decision-making to select moves.
 
-## 🏗️ Project Structure
+##  Project Structure
 
 ```text
 GridArena-Game/
