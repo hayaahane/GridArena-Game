@@ -70,45 +70,51 @@ std::vector<bgf::Move<char>> WordBoard::get_valid_moves(char) const {
 }
  
 
- 
+
 WordAIPlayer::WordAIPlayer(std::string name, char symbol)
     : bgf::Player<char>(std::move(name), symbol, bgf::PlayerType::AI) {}
- 
+
+int WordAIPlayer::search(WordBoard& sim, int depth, int alpha, int beta) const {
+    if (depth == 0) return 0;
+    for (const auto& move : sim.get_valid_moves(symbol)) {
+        sim.update_board(move);
+        int score = sim.has_word() ? 100 + depth : -search(sim, depth - 1, -beta, -alpha);
+        sim.undo_move(move);
+        if (score > alpha) alpha = score;
+        if (alpha >= beta) break;
+    }
+    return alpha;
+}
+
 std::optional<bgf::Move<char>> WordAIPlayer::choose_move() {
     const auto* current = dynamic_cast<const WordBoard*>(this->get_board_ptr());
     if (!current) return std::nullopt;
- 
+
     WordBoard sim = *current;
     auto moves = sim.get_valid_moves(symbol);
     if (moves.empty()) return std::nullopt;
-    std::shuffle(moves.begin(), moves.end(), rng);
- 
-    for (const auto& move : moves) {
-        sim.update_board(move);
-        bool wins = sim.has_word();
-        sim.undo_move(move);
-        if (wins) return move;
-    }
- 
-    for (const auto& move : moves) {
-        sim.update_board(move);
-        bool safe = true;
-        for (const auto& reply : sim.get_valid_moves(symbol)) {
-            sim.update_board(reply);
-            if (sim.has_word()) safe = false;
-            sim.undo_move(reply);
-            if (!safe) break;
-        }
-        sim.undo_move(move);
-        if (safe) return move;
-    }
-    return moves.front();
-}
- 
+    std::shuffle(moves.begin(), moves.end(), rng); 
 
- 
+    int empty = static_cast<int>(moves.size()) / 26;
+    int depth = empty <= 4 ? empty : 3;
+
+    std::optional<bgf::Move<char>> best;
+    int best_score = -1000;
+    for (const auto& move : moves) {
+        sim.update_board(move);
+        int score = sim.has_word() ? 100 + depth : -search(sim, depth - 1, -1000, -best_score);
+        sim.undo_move(move);
+        if (score > best_score) {
+            best_score = score;
+            best = move;
+        }
+    }
+    return best;
+}
+
+
 WordConsoleUI::WordConsoleUI() : bgf::ConsoleUI<char>(3) {}
- 
+
 std::array<std::shared_ptr<bgf::Player<char>>, 2> WordConsoleUI::setup_players() {
     auto create = [this](const std::string& label, char symbol) -> std::shared_ptr<bgf::Player<char>> {
         std::string name = prompt_player_name(label);
@@ -123,7 +129,7 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> WordConsoleUI::setup_players()
     auto p2 = create("Player 2", '2');
     return { p1, p2 };
 }
- 
+
 std::optional<bgf::Move<char>> WordConsoleUI::get_human_move(const bgf::Player<char>& player) {
     int x, y;
     char letter;
@@ -137,4 +143,3 @@ std::optional<bgf::Move<char>> WordConsoleUI::get_human_move(const bgf::Player<c
     }
     return bgf::Move<char>(x, y, static_cast<char>(std::toupper(static_cast<unsigned char>(letter))));
 }
- 
